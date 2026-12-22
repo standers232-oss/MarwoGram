@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="TMessagesProj/src/main/res/drawable-nodpi/ic_launcher_marwo_fg.png" width="128" alt="MarwoGram">
+  <img src="docs/marwogram-icon.png" width="128" alt="MarwoGram">
 </p>
 
 <h1 align="center">MarwoGram</h1>
