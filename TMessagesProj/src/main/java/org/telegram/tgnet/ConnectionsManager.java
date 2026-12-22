@@ -473,7 +473,7 @@ public class ConnectionsManager extends BaseController {
         return requestToken;
     }
 
-    private void sendRequestInternal(TLObject object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
+    private void sendRequestInternal(TLObject object, RequestDelegate onCompleteOrig, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("send request " + object + " with token = " + requestToken);
         }
@@ -486,8 +486,8 @@ public class ConnectionsManager extends BaseController {
                     FileLog.d("Request cancelled by pre-request hook: " + requestName);
                 }
                 Utilities.stageQueue.postRunnable(() -> {
-                    if (onComplete != null) {
-                        onComplete.run(null, null);
+                    if (onCompleteOrig != null) {
+                        onCompleteOrig.run(null, null);
                     } else if (onCompleteTimestamp != null) {
                         onCompleteTimestamp.run(null, null, 0);
                     }
@@ -518,8 +518,8 @@ public class ConnectionsManager extends BaseController {
                     fakeRes.pts = -1;
                     fakeRes.pts_count = 0;
                     try {
-                        if (onComplete != null) {
-                            onComplete.run(fakeRes, null);
+                        if (onCompleteOrig != null) {
+                            onCompleteOrig.run(fakeRes, null);
                         }
                     } catch (Exception e) {
                         FileLog.e(e);
@@ -527,6 +527,7 @@ public class ConnectionsManager extends BaseController {
                     return;
                 }
             }
+            RequestDelegate onCompleteWrapped = onCompleteOrig;
             if (AyuConfig.markReadAfterSend && !AyuConfig.sendReadPackets) {
                 TLRPC.InputPeer peer = null;
                 if (object instanceof TLRPC.TL_messages_sendMessage) {
@@ -536,11 +537,11 @@ public class ConnectionsManager extends BaseController {
                 } else if (object instanceof TLRPC.TL_messages_sendMultiMedia) {
                     peer = ((TLRPC.TL_messages_sendMultiMedia) object).peer;
                 }
-                if (peer != null && onComplete != null) {
+                if (peer != null && onCompleteOrig != null) {
                     long dialogId = AyuGhostUtils.getDialogId(peer);
-                    RequestDelegate origOnComplete = onComplete;
+                    RequestDelegate origOnComplete = onCompleteOrig;
                     TLRPC.InputPeer finalPeer = peer;
-                    onComplete = (response, error) -> {
+                    onCompleteWrapped = (response, error) -> {
                         origOnComplete.run(response, error);
                         getMessagesStorage().getDialogMaxMessageId(dialogId, maxId -> {
                             TLRPC.TL_messages_readHistory req = new TLRPC.TL_messages_readHistory();
@@ -552,6 +553,7 @@ public class ConnectionsManager extends BaseController {
                     };
                 }
             }
+            final RequestDelegate onComplete = onCompleteWrapped;
             // --- End AyuGram Ghost Mode request hook
 
             NativeByteBuffer buffer = new NativeByteBuffer(object.getObjectSize());
