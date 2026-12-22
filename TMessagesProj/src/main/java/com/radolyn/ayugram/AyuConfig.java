@@ -203,7 +203,6 @@ public class AyuConfig {
         var str = new Gson().toJson(list);
         editor.putString("regexFilters", str).apply();
 
-        AyuFilter.rebuildCache();
     }
 
     public static void editFilter(int filterIdx, String text) {
@@ -213,7 +212,6 @@ public class AyuConfig {
         var str = new Gson().toJson(list);
         editor.putString("regexFilters", str).apply();
 
-        AyuFilter.rebuildCache();
     }
 
     public static void removeFilter(int filterIdx) {
@@ -223,6 +221,5 @@ public class AyuConfig {
         var str = new Gson().toJson(list);
         editor.putString("regexFilters", str).apply();
 
-        AyuFilter.rebuildCache();
     }
 }
