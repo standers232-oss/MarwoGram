@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/standers232-oss/MarwoGram"><img src="https://img.shields.io/badge/GitHub-MarwoGram-7B8FF7.svg" alt="GitHub"></a>
+  <a href="https://github.com/standers232-oss/MarwoGram"><img src="https://img.shields.io/badge/GitHub-MarwoGram-7C3AED.svg" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-orange.svg" alt="License"></a>
 </p>
 
