@@ -6332,6 +6332,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
         SharedConfig.saveConfig();
+        // MarwoGram (@vederl): check GitHub Releases for new MarwoGram versions
+        com.marwogram.messenger.MarwoUpdater.checkForUpdates(LaunchActivity.this, force);
         final int accountNum = currentAccount;
         UpdaterUtils.getAppUpdate((response, error) -> {
             if (response != null) {

@@ -50,6 +50,7 @@ jobs:
 
       - name: Configure API_KEYS and release keystore
         run: |
+          sed -i "s/^APP_VERSION_NAME=.*/APP_VERSION_NAME=13.2.2-v${{ github.run_number }}/" gradle.properties
           mkdir -p TMessagesProj/config
           keytool -genkeypair -v -keystore TMessagesProj/config/exteraGram.jks \
             -alias marwogram -keyalg RSA -keysize 2048 -validity 10000 \

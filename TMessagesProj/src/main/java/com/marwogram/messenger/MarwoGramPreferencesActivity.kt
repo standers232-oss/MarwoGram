@@ -38,6 +38,7 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
 
     enum class ItemId {
         HEADER,
+        CHECK_UPDATES,
 
         // Styles (MawGram & MD3E)
         STYLE_PRESET,
@@ -103,6 +104,8 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asCustomShadow(headerCell, 198).setId(ItemId.HEADER.id))
+        items.add(UItem.asButton(ItemId.CHECK_UPDATES.id, R.drawable.msg_download, "Проверить обновления", "GitHub Releases"))
+        items.add(UItem.asShadow())
 
         // 1. Стили (MawGram + MD3E)
         items.add(UItem.asHeader("Стили (MawGram & MD3E)"))
@@ -203,6 +206,9 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         when (item.id) {
+            ItemId.CHECK_UPDATES.id -> {
+                MarwoUpdater.checkForUpdates(parentActivity, true)
+            }
             ItemId.STYLE_PRESET.id -> {
                 val options = MarwoConfig.StylePreset.entries.map { it.title }.toTypedArray()
                 showListDialog(item, options, "Выберите стиль интерфейса", MarwoConfig.stylePresetId) { index ->
