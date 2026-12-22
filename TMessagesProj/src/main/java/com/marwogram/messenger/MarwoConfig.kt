@@ -36,6 +36,7 @@ import com.radolyn.ayugram.AyuConfig
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.SharedConfig
+import org.telegram.ui.ActionBar.Theme
 
 object MarwoConfig {
 
@@ -157,6 +158,39 @@ object MarwoConfig {
         get() = prefs.getInt("performance_profile", PerformanceProfile.BALANCED.id)
         set(value) = prefs.edit().putInt("performance_profile", value).apply()
 
+    @JvmStatic
+    fun isStreamerMode(): Boolean = streamerModeEnabled
+
+    @JvmStatic
+    fun isSafetyGuard(): Boolean = safetySecretGuard
+
+    @JvmStatic
+    fun isCatsOnComposer(): Boolean = catsOnComposer
+
+    @JvmStatic
+    fun isBassSounds(): Boolean = bassSoundsEnabled
+
+    @JvmStatic
+    fun isSaveTtlMedia(): Boolean = saveTtlMedia
+
+    @JvmStatic
+    fun isLiteHideWallet(): Boolean = liteHideWallet
+
+    @JvmStatic
+    fun isLiteHideCalls(): Boolean = liteHideCalls
+
+    @JvmStatic
+    fun looksLikeSecret(text: CharSequence?): Boolean {
+        if (text == null || text.length < 12) return false
+        val s = text.toString()
+        return s.contains("ghp_") ||
+            s.contains("gho_") ||
+            s.contains("github_pat_") ||
+            s.contains("sk-") ||
+            s.contains("AIza") ||
+            s.contains("-----BEGIN")
+    }
+
     fun applyStylePreset(preset: StylePreset) {
         stylePresetId = preset.id
         when (preset) {
@@ -229,6 +263,7 @@ object MarwoConfig {
                 glassBlurEnabled = true
             }
         }
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, Theme.getActiveTheme(), false, false)
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.mainUserInfoChanged)
     }
 

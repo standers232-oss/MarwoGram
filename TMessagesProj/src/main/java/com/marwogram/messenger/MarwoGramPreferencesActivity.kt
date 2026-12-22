@@ -10,6 +10,14 @@ package com.marwogram.messenger
 import android.content.Context
 import android.view.View
 import com.exteragram.messenger.glassMessageMenu
+import com.exteragram.messenger.hidePhoneNumber
+import com.exteragram.messenger.immersiveDrawerAnimation
+import com.exteragram.messenger.lyricsOnline
+import com.exteragram.messenger.navigationDrawer
+import com.exteragram.messenger.newNavigationBarStyle
+import com.exteragram.messenger.newPlayerStyle
+import com.exteragram.messenger.playerCoverColors
+import com.exteragram.messenger.playerRhythmBackground
 import com.exteragram.messenger.plugins.PluginsController
 import com.exteragram.messenger.plugins.ui.PluginsActivity
 import com.exteragram.messenger.preferences.BasePreferencesActivity
@@ -200,12 +208,14 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
                 showListDialog(item, options, "Выберите стиль интерфейса", MarwoConfig.stylePresetId) { index ->
                     val preset = MarwoConfig.StylePreset.fromId(index)
                     MarwoConfig.applyStylePreset(preset)
+                    parentLayout?.rebuildAllFragmentViews(true, true)
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, "Стиль «${preset.title}» применён").show()
                 }
             }
             ItemId.GLASS_BLUR.id -> toggleBooleanSettingAndRefresh(item) {
                 MarwoConfig.glassBlurEnabled = it
                 glassMessageMenu = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
             }
             ItemId.TYPING_ANIM.id -> {
                 val options = MarwoConfig.TypingAnimStyle.entries.map { it.title }.toTypedArray()
@@ -248,10 +258,26 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
 
             ItemId.CATS_ON_COMPOSER.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.catsOnComposer = it }
             ItemId.BASS_SOUNDS.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.bassSoundsEnabled = it }
-            ItemId.MUSIC_ISLAND.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.musicIslandEnabled = it }
-            ItemId.SIDE_RAIL.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.sideRailEnabled = it }
+            ItemId.MUSIC_ISLAND.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.musicIslandEnabled = it
+                lyricsOnline = it
+                newPlayerStyle = it
+                playerCoverColors = it
+                playerRhythmBackground = it
+            }
+            ItemId.SIDE_RAIL.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.sideRailEnabled = it
+                navigationDrawer = it
+                newNavigationBarStyle = it
+                immersiveDrawerAnimation = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
+            }
             ItemId.QUICK_CHATS_BAR.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.quickChatsBarEnabled = it }
-            ItemId.STREAMER_MODE.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.streamerModeEnabled = it }
+            ItemId.STREAMER_MODE.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.streamerModeEnabled = it
+                hidePhoneNumber = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
+            }
             ItemId.FLOOD_COLLAPSE.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.floodCollapseEnabled = it }
             ItemId.KEYWORD_RADAR.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.keywordRadarEnabled = it }
             ItemId.SAVE_TTL_MEDIA.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.saveTtlMedia = it }
@@ -261,6 +287,7 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
                 showListDialog(item, options, "Профиль производительности", MarwoConfig.performanceProfileId) { index ->
                     val profile = MarwoConfig.PerformanceProfile.fromId(index)
                     MarwoConfig.applyPerformanceProfile(profile)
+                    parentLayout?.rebuildAllFragmentViews(true, true)
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, "Профиль «${profile.title}» применён").show()
                 }
             }
@@ -268,10 +295,22 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
                 liteExpanded = !liteExpanded
                 listView.adapter?.update(true)
             }
-            ItemId.LITE_HIDE_WALLET.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.liteHideWallet = it }
-            ItemId.LITE_HIDE_STARS.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.liteHideStars = it }
-            ItemId.LITE_HIDE_GIFTS.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.liteHideGifts = it }
-            ItemId.LITE_HIDE_CALLS.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.liteHideCalls = it }
+            ItemId.LITE_HIDE_WALLET.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.liteHideWallet = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
+            }
+            ItemId.LITE_HIDE_STARS.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.liteHideStars = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
+            }
+            ItemId.LITE_HIDE_GIFTS.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.liteHideGifts = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
+            }
+            ItemId.LITE_HIDE_CALLS.id -> toggleBooleanSettingAndRefresh(item) {
+                MarwoConfig.liteHideCalls = it
+                parentLayout?.rebuildAllFragmentViews(true, true)
+            }
 
             ItemId.EXTERA_GENERAL.id -> presentFragment(GeneralPreferencesActivity())
             ItemId.EXTERA_CHATS.id -> presentFragment(ChatsPreferencesActivity())

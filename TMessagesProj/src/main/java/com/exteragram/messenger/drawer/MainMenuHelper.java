@@ -137,7 +137,7 @@ public class MainMenuHelper {
         var fragment = menuContext.fragment();
 
         return switch (item) {
-            case WALLET -> MessagesController.getInstance(currentAccount).config.walletAvailable.get()
+            case WALLET -> (!com.marwogram.messenger.MarwoConfig.isLiteHideWallet() && MessagesController.getInstance(currentAccount).config.walletAvailable.get())
                     ? new MenuItemInfo(R.drawable.ic_gram, getString(R.string.WalletTitle), () -> {
                         var walletActivity = new WalletActivity();
                         walletActivity.setCurrentAccount(currentAccount);
@@ -170,12 +170,13 @@ public class MainMenuHelper {
                 args.putBoolean("needFinishFragment", false);
                 fragment.presentFragment(new ContactsActivity(args));
             }, null);
-            case CALLS -> new MenuItemInfo(
+            case CALLS -> !com.marwogram.messenger.MarwoConfig.isLiteHideCalls()
+                    ? new MenuItemInfo(
                     R.drawable.msg_calls,
                     getString(R.string.Calls),
                     () -> fragment.presentFragment(new CallLogActivity()),
                     null
-            );
+            ) : null;
             case NEW_CHANNEL -> new MenuItemInfo(R.drawable.msg_channel, getString(R.string.NewChannel), () -> {
                 SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                 if (!BuildVars.DEBUG_VERSION && preferences.getBoolean("channel_intro", false)) {

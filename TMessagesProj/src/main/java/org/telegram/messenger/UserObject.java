@@ -79,6 +79,10 @@ public class UserObject {
         if (user == null || isDeleted(user)) {
             return LocaleController.getString(R.string.HiddenName);
         }
+        // MarwoGram (@vederl): Streamer Mode masks user display names
+        if (com.marwogram.messenger.MarwoConfig.isStreamerMode() && !user.self) {
+            return "User #" + Math.abs(user.id % 10000);
+        }
         String name = AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(ContactsController.formatName(user.first_name, user.last_name)));
         return name.length() != 0 || TextUtils.isEmpty(user.phone) ? name : PhoneFormat.getInstance().format("+" + user.phone);
     }

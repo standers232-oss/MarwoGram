@@ -8434,6 +8434,13 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
 
     public boolean processSendingText(CharSequence text, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars) {
+        // MarwoGram (@vederl): Safety Guard & Bass Sounds
+        if (com.marwogram.messenger.MarwoConfig.isSafetyGuard() && com.marwogram.messenger.MarwoConfig.looksLikeSecret(text)) {
+            android.widget.Toast.makeText(getContext(), "⚠ MarwoGram Safety: похоже на секретный ключ/токен!", android.widget.Toast.LENGTH_LONG).show();
+        }
+        if (com.marwogram.messenger.MarwoConfig.isBassSounds()) {
+            playSoundEffect(android.view.SoundEffectConstants.CLICK);
+        }
         if (replyingQuote != null && parentFragment != null && replyingQuote.outdated) {
             parentFragment.showQuoteMessageUpdate();
             return false;
