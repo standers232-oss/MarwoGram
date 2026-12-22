@@ -44,7 +44,7 @@ import java.util.concurrent.TimeUnit
 
 object MarwoUpdater {
 
-    private const val REPO_LATEST_URL = "https://api.github.com/repos/standers232-oss/MarwoGram/releases/latest"
+    private const val REPO_LATEST_URL = "https://api.github.com/repos/vederl/MarwoGram/releases/latest"
     private const val PREF_LAST_CHECK = "marwo_last_update_check"
     private const val CHECK_INTERVAL_MS = 6L * 60L * 60L * 1000L
 

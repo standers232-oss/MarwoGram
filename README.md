@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/standers232-oss/MarwoGram"><img src="https://img.shields.io/badge/GitHub-MarwoGram-7C3AED.svg" alt="GitHub"></a>
+  <a href="https://github.com/vederl/MarwoGram"><img src="https://img.shields.io/badge/GitHub-MarwoGram-7C3AED.svg" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-orange.svg" alt="License"></a>
 </p>
 
@@ -45,7 +45,7 @@
 
 1. Клонируйте репозиторий с подмодулями:
    ```bash
-   git clone --recursive https://github.com/standers232-oss/MarwoGram.git
+   git clone --recursive https://github.com/vederl/MarwoGram.git
    cd MarwoGram
    ```
 2. Добавьте `APP_ID` и `APP_HASH` (получить можно на [my.telegram.org](https://my.telegram.org)) в `local.properties` или переменные окружения, а также `google-services.json` в `TMessagesProj/`.
