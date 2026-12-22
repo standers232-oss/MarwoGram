@@ -57,8 +57,8 @@ jobs:
             -storepass marwopass -keypass marwopass \
             -dname "CN=MarwoGram, OU=vederl, O=MarwoGram, L=Unknown, S=Unknown, C=RU"
           cat << 'EOF' > API_KEYS
-          APP_ID=17349
-          APP_HASH="344583e45741c457fe1862106095a5eb"
+          APP_ID=30032576
+          APP_HASH="bdfc3a56497ecc674455516b3a0065e9"
           MAPS_V2_API=unused
           SIGNING_KEY_STORE_PASSWORD=marwopass
           SIGNING_KEY_ALIAS=marwogram
