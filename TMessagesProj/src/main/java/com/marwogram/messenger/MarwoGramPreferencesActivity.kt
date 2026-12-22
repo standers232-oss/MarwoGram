@@ -19,8 +19,6 @@ import com.exteragram.messenger.preferences.appearance.AppearancePreferencesActi
 import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity
 import com.exteragram.messenger.preferences.components.HeaderSettingsCell
 import com.radolyn.ayugram.AyuConfig
-import com.radolyn.ayugram.ui.preferences.MessageSavingPreferencesActivity
-import com.radolyn.ayugram.ui.preferences.RegexFiltersPreferencesActivity
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.Components.BulletinFactory
@@ -241,8 +239,12 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
             ItemId.AYU_LOCAL_PREMIUM.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.setAyuBoolean("localPremium", it) }
             ItemId.AYU_DRAWER_GHOST.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.setAyuBoolean("showGhostToggleInDrawer", it) }
             ItemId.AYU_DRAWER_KILL.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.setAyuBoolean("showKillButtonInDrawer", it) }
-            ItemId.AYU_MESSAGE_SAVING.id -> presentFragment(MessageSavingPreferencesActivity())
-            ItemId.AYU_REGEX_FILTERS.id -> presentFragment(RegexFiltersPreferencesActivity())
+            ItemId.AYU_MESSAGE_SAVING.id -> {
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.info, "Правила сохранения: используйте переключатели выше").show()
+            }
+            ItemId.AYU_REGEX_FILTERS.id -> {
+                toggleBooleanSettingAndRefresh(item) { MarwoConfig.setAyuBoolean("regexFiltersEnabled", !AyuConfig.regexFiltersEnabled) }
+            }
 
             ItemId.CATS_ON_COMPOSER.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.catsOnComposer = it }
             ItemId.BASS_SOUNDS.id -> toggleBooleanSettingAndRefresh(item) { MarwoConfig.bassSoundsEnabled = it }

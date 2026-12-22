@@ -22,6 +22,7 @@ import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
 import com.exteragram.messenger.feed.FeedRequestNormalizer;
 import com.exteragram.messenger.security.SensitivePaymentForms;
 import com.exteragram.messenger.plugins.hooks.PluginsHooks;
+import org.telegram.tgnet.tl.TL_account;
 import com.exteragram.messenger.plugins.PluginsController;
 import com.radolyn.ayugram.AyuConfig;
 import com.radolyn.ayugram.utils.AyuGhostUtils;
@@ -502,8 +503,8 @@ public class ConnectionsManager extends BaseController {
                     (object instanceof TLRPC.TL_messages_setTyping || object instanceof TLRPC.TL_messages_setEncryptedTyping)) {
                 return;
             }
-            if (!AyuConfig.sendOnlinePackets && object instanceof TLRPC.TL_account_updateStatus) {
-                ((TLRPC.TL_account_updateStatus) object).offline = true;
+            if (!AyuConfig.sendOnlinePackets && object instanceof TL_account.updateStatus) {
+                ((TL_account.updateStatus) object).offline = true;
             }
             if (!AyuConfig.sendReadPackets &&
                     (object instanceof TLRPC.TL_messages_readHistory ||
