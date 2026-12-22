@@ -9,7 +9,7 @@ package com.marwogram.messenger
 
 import android.content.Context
 import android.view.View
-import com.exteragram.messenger.ExteraConfig
+import com.exteragram.messenger.glassMessageMenu
 import com.exteragram.messenger.plugins.PluginsController
 import com.exteragram.messenger.plugins.ui.PluginsActivity
 import com.exteragram.messenger.preferences.BasePreferencesActivity
@@ -207,7 +207,7 @@ class MarwoGramPreferencesActivity : BasePreferencesActivity() {
             }
             ItemId.GLASS_BLUR.id -> toggleBooleanSettingAndRefresh(item) {
                 MarwoConfig.glassBlurEnabled = it
-                ExteraConfig.glassMessageMenu = it
+                glassMessageMenu = it
             }
             ItemId.TYPING_ANIM.id -> {
                 val options = MarwoConfig.TypingAnimStyle.entries.map { it.title }.toTypedArray()

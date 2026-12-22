@@ -8,7 +8,30 @@ package com.marwogram.messenger
 
 import android.app.Activity
 import android.content.SharedPreferences
-import com.exteragram.messenger.ExteraConfig
+import com.exteragram.messenger.DividerStyle
+import com.exteragram.messenger.GlassOutlineStyle
+import com.exteragram.messenger.HeaderBlurStyle
+import com.exteragram.messenger.TransitionAnimation
+import com.exteragram.messenger.avatarCorners
+import com.exteragram.messenger.dividerStyle
+import com.exteragram.messenger.forceSnow
+import com.exteragram.messenger.glassMessageMenu
+import com.exteragram.messenger.glassOutlineStyle
+import com.exteragram.messenger.gooeyAvatarAnimation
+import com.exteragram.messenger.headerBlurStyle
+import com.exteragram.messenger.newChatHeaderStyle
+import com.exteragram.messenger.newFabStyle
+import com.exteragram.messenger.newLoadingStyle
+import com.exteragram.messenger.newNavigationBarStyle
+import com.exteragram.messenger.newPlayerStyle
+import com.exteragram.messenger.newProfileActionsStyle
+import com.exteragram.messenger.newSliderStyle
+import com.exteragram.messenger.newSwitchStyle
+import com.exteragram.messenger.playerCoverColors
+import com.exteragram.messenger.playerParticles
+import com.exteragram.messenger.playerRhythmBackground
+import com.exteragram.messenger.sectionRadius
+import com.exteragram.messenger.transitionAnimation
 import com.radolyn.ayugram.AyuConfig
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.NotificationCenter
@@ -138,71 +161,71 @@ object MarwoConfig {
         stylePresetId = preset.id
         when (preset) {
             StylePreset.TELEGRAM -> {
-                ExteraConfig.dividerStyle = ExteraConfig.DividerStyle.LINE
-                ExteraConfig.sectionRadius = 12f
-                ExteraConfig.newSwitchStyle = false
-                ExteraConfig.newSliderStyle = false
-                ExteraConfig.newLoadingStyle = false
-                ExteraConfig.newChatHeaderStyle = false
-                ExteraConfig.newNavigationBarStyle = false
-                ExteraConfig.newFabStyle = false
-                ExteraConfig.newProfileActionsStyle = false
-                ExteraConfig.newPlayerStyle = false
-                ExteraConfig.glassMessageMenu = false
-                ExteraConfig.transitionAnimation = ExteraConfig.TransitionAnimation.DEFAULT
+                dividerStyle = DividerStyle.LINE
+                sectionRadius = 12f
+                newSwitchStyle = false
+                newSliderStyle = false
+                newLoadingStyle = false
+                newChatHeaderStyle = false
+                newNavigationBarStyle = false
+                newFabStyle = false
+                newProfileActionsStyle = false
+                newPlayerStyle = false
+                glassMessageMenu = false
+                transitionAnimation = TransitionAnimation.DEFAULT
                 glassBlurEnabled = false
             }
             StylePreset.BASE_MD3 -> {
-                ExteraConfig.dividerStyle = ExteraConfig.DividerStyle.SEGMENTS
-                ExteraConfig.sectionRadius = 20f
-                ExteraConfig.newSwitchStyle = true
-                ExteraConfig.newSliderStyle = true
-                ExteraConfig.newLoadingStyle = true
-                ExteraConfig.newChatHeaderStyle = true
-                ExteraConfig.newNavigationBarStyle = true
-                ExteraConfig.newFabStyle = true
-                ExteraConfig.newProfileActionsStyle = true
-                ExteraConfig.newPlayerStyle = false
-                ExteraConfig.glassMessageMenu = false
-                ExteraConfig.transitionAnimation = ExteraConfig.TransitionAnimation.AOSP
+                dividerStyle = DividerStyle.SEGMENTS
+                sectionRadius = 20f
+                newSwitchStyle = true
+                newSliderStyle = true
+                newLoadingStyle = true
+                newChatHeaderStyle = true
+                newNavigationBarStyle = true
+                newFabStyle = true
+                newProfileActionsStyle = true
+                newPlayerStyle = false
+                glassMessageMenu = false
+                transitionAnimation = TransitionAnimation.AOSP
                 glassBlurEnabled = false
             }
             StylePreset.MD3E -> {
-                ExteraConfig.dividerStyle = ExteraConfig.DividerStyle.SEGMENTS
-                ExteraConfig.sectionRadius = 24f
-                ExteraConfig.avatarCorners = 28f
-                ExteraConfig.newSwitchStyle = true
-                ExteraConfig.newSliderStyle = true
-                ExteraConfig.newLoadingStyle = true
-                ExteraConfig.newChatHeaderStyle = true
-                ExteraConfig.newNavigationBarStyle = true
-                ExteraConfig.newFabStyle = true
-                ExteraConfig.newProfileActionsStyle = true
-                ExteraConfig.newPlayerStyle = true
-                ExteraConfig.gooeyAvatarAnimation = true
-                ExteraConfig.glassMessageMenu = false
-                ExteraConfig.transitionAnimation = ExteraConfig.TransitionAnimation.SPRING
+                dividerStyle = DividerStyle.SEGMENTS
+                sectionRadius = 24f
+                avatarCorners = 28f
+                newSwitchStyle = true
+                newSliderStyle = true
+                newLoadingStyle = true
+                newChatHeaderStyle = true
+                newNavigationBarStyle = true
+                newFabStyle = true
+                newProfileActionsStyle = true
+                newPlayerStyle = true
+                gooeyAvatarAnimation = true
+                glassMessageMenu = false
+                transitionAnimation = TransitionAnimation.SPRING
                 glassBlurEnabled = false
             }
             StylePreset.GLASS_MD3E -> {
-                ExteraConfig.dividerStyle = ExteraConfig.DividerStyle.SEGMENTS
-                ExteraConfig.sectionRadius = 26f
-                ExteraConfig.avatarCorners = 28f
-                ExteraConfig.newSwitchStyle = true
-                ExteraConfig.newSliderStyle = true
-                ExteraConfig.newLoadingStyle = true
-                ExteraConfig.newChatHeaderStyle = true
-                ExteraConfig.newNavigationBarStyle = true
-                ExteraConfig.newFabStyle = true
-                ExteraConfig.newProfileActionsStyle = true
-                ExteraConfig.newPlayerStyle = true
-                ExteraConfig.gooeyAvatarAnimation = true
-                ExteraConfig.glassMessageMenu = true
-                ExteraConfig.glassOutlineStyle = ExteraConfig.GlassOutlineStyle.GLARE
-                ExteraConfig.headerBlurStyle = ExteraConfig.HeaderBlurStyle.PROGRESSIVE
-                ExteraConfig.playerCoverColors = true
-                ExteraConfig.playerRhythmBackground = true
-                ExteraConfig.transitionAnimation = ExteraConfig.TransitionAnimation.SPRING
+                dividerStyle = DividerStyle.SEGMENTS
+                sectionRadius = 26f
+                avatarCorners = 28f
+                newSwitchStyle = true
+                newSliderStyle = true
+                newLoadingStyle = true
+                newChatHeaderStyle = true
+                newNavigationBarStyle = true
+                newFabStyle = true
+                newProfileActionsStyle = true
+                newPlayerStyle = true
+                gooeyAvatarAnimation = true
+                glassMessageMenu = true
+                glassOutlineStyle = GlassOutlineStyle.GLARE
+                headerBlurStyle = HeaderBlurStyle.PROGRESSIVE
+                playerCoverColors = true
+                playerRhythmBackground = true
+                transitionAnimation = TransitionAnimation.SPRING
                 glassBlurEnabled = true
             }
         }
@@ -214,30 +237,30 @@ object MarwoConfig {
         when (profile) {
             PerformanceProfile.ULTRA -> {
                 glassBlurEnabled = true
-                ExteraConfig.glassMessageMenu = true
-                ExteraConfig.playerParticles = true
-                ExteraConfig.gooeyAvatarAnimation = true
+                glassMessageMenu = true
+                playerParticles = true
+                gooeyAvatarAnimation = true
                 SharedConfig.setAnimationsEnabled(true)
             }
             PerformanceProfile.BALANCED -> {
                 glassBlurEnabled = true
-                ExteraConfig.playerParticles = false
-                ExteraConfig.gooeyAvatarAnimation = true
+                playerParticles = false
+                gooeyAvatarAnimation = true
                 SharedConfig.setAnimationsEnabled(true)
             }
             PerformanceProfile.BATTERY_SAVER -> {
                 glassBlurEnabled = false
-                ExteraConfig.glassMessageMenu = false
-                ExteraConfig.playerParticles = false
-                ExteraConfig.gooeyAvatarAnimation = false
-                ExteraConfig.forceSnow = false
+                glassMessageMenu = false
+                playerParticles = false
+                gooeyAvatarAnimation = false
+                forceSnow = false
             }
             PerformanceProfile.TURBO -> {
                 glassBlurEnabled = false
-                ExteraConfig.glassMessageMenu = false
-                ExteraConfig.playerParticles = false
-                ExteraConfig.gooeyAvatarAnimation = false
-                ExteraConfig.transitionAnimation = ExteraConfig.TransitionAnimation.DEFAULT
+                glassMessageMenu = false
+                playerParticles = false
+                gooeyAvatarAnimation = false
+                transitionAnimation = TransitionAnimation.DEFAULT
             }
         }
     }
