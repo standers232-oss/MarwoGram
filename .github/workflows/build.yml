@@ -1,0 +1,94 @@
+name: Build MarwoGram APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'TMessagesProj/**'
+      - 'plugins-pysdk/**'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK and CMake
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "ndk;29.0.14206865" "platforms;android-36" "build-tools;36.0.0"
+          CMAKE_PKG=$(sdkmanager --list | grep -oE 'cmake;[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)
+          echo "Installing $CMAKE_PKG"
+          sdkmanager "$CMAKE_PKG"
+
+      - name: Configure API_KEYS and release keystore
+        run: |
+          mkdir -p TMessagesProj/config
+          keytool -genkeypair -v -keystore TMessagesProj/config/exteraGram.jks \
+            -alias marwogram -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass marwopass -keypass marwopass \
+            -dname "CN=MarwoGram, OU=vederl, O=MarwoGram, L=Unknown, S=Unknown, C=RU"
+          cat << 'EOF' > API_KEYS
+          APP_ID=17349
+          APP_HASH="344583e45741c457fe1862106095a5eb"
+          MAPS_V2_API=unused
+          SIGNING_KEY_STORE_PASSWORD=marwopass
+          SIGNING_KEY_ALIAS=marwogram
+          SIGNING_KEY_PASSWORD=marwopass
+          EOF
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build MarwoGram Full Arm64 Release APK
+        run: ./gradlew assembleFullArm64Release --no-daemon --stacktrace
+
+      - name: Find built APK
+        id: apk
+        run: |
+          APK_PATH=$(find TMessagesProj/build/outputs/apk -name "*.apk" | head -n 1)
+          echo "path=$APK_PATH" >> $GITHUB_OUTPUT
+          echo "Found APK: $APK_PATH"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MarwoGram-arm64-release
+          path: ${{ steps.apk.outputs.path }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: MarwoGram v${{ github.run_number }}
+          body: |
+            Автоматическая сборка **MarwoGram** (Android, arm64, Full с плагинами exteraGram, функциями AyuGram и стилями MawGram).
+          files: ${{ steps.apk.outputs.path }}
+          draft: false
+          prerelease: false
